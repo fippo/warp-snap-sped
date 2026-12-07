@@ -221,12 +221,12 @@ This message is then base64-encoded and added to the data "m=" section as an "a=
 
 If the answering endpoint negotiates a data "m=" section, it will parse the "a=sctp-init" line from the data "m=" section, if present.
 
-If the data is not properly base64-encoded this results in an error.
+If the data is not properly base64-encoded, the offer MUST be rejected.
 
 The answering endpoint then informs its SCTP implementation of the series of bytes. The SCTP implementation is responsible for
 validating the format of the SCTP INIT chunk.
 
-If the series of bytes is not a valid SCTP INIT chunk this results in an error.
+If the series of bytes is not a valid SCTP INIT chunk, the offer MUST be rejected.
 
 ## Generating the SDP Answer
 
@@ -241,11 +241,11 @@ This message is base64-encoded and added to the data "m=" section as a "a=sctp-i
 
 If the answer negotiated a data "m=" section, the offering endpoint parses the "a=sctp-init" line, if present, from the data "m=" section.
 
-If the data is not properly base64-encoded this results in an error.
+If the data is not properly base64-encoded, the answer MUST be rejected.
 
 The offering endpoint then informs its SCTP implementation of the series of bytes.
 The SCTP implementation is responsible for validating the format of the SCTP INIT chunk.
-If the series of bytes is not a valid SCTP INIT chunk this results in an error.
+If the series of bytes is not a valid SCTP INIT chunk, the answer MUST be rejected.
 
 ## Modifying the Session
 
@@ -257,7 +257,7 @@ Remote offers MAY negotiate a new "a=sctp-init" line in conjunction with either
 * a new SCTP association as described in {{Section 9.3 of ?RFC8841}}
 * or a new DTLS association as described in {{Section 5.5 of ?RFC8842}}.
 
-Attempting to add an sctp-init attribute to an existing SCTP association results in an error.
+An offer or answer that attempts to add an sctp-init attribute to an existing SCTP association MUST be rejected.
 
 # SCTP considerations
 
