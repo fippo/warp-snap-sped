@@ -22,17 +22,17 @@ accelerate the datachannel establishment by embedding the SCTP initialization pa
 <!-- Generator version information:
   xml2rfc 3.35.0
     Python 3.14.10
-    ConfigArgParse 1.10.1
+    ConfigArgParse 1.10.2
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.1.1
+    lxml 6.2.1
     natsort 8.4.0
-    platformdirs 4.14.7
+    platformdirs 4.14.9
     pycountry 24.6.1
-    PyYAML 6.0.3
-    requests 2.33.1
-    wcwidth 0.9.4
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
 -->
 <link href="draft-hancke-tsvwg-snap.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -1426,10 +1426,10 @@ This message is then base64-encoded and added to the data "m=" section as an "a=
 <a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-answerer-processing-of-the-" class="section-name selfRef">Answerer Processing of the SDP Offer</a>
         </h3>
 <p id="section-5.3-1">If the answering endpoint negotiates a data "m=" section, it will parse the "a=sctp-init" line from the data "m=" section, if present.<a href="#section-5.3-1" class="pilcrow">¶</a></p>
-<p id="section-5.3-2">If the data is not properly base64-encoded this results in an error.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
+<p id="section-5.3-2">If the data is not properly base64-encoded, the offer <span class="bcp14">MUST</span> be rejected.<a href="#section-5.3-2" class="pilcrow">¶</a></p>
 <p id="section-5.3-3">The answering endpoint then informs its SCTP implementation of the series of bytes. The SCTP implementation is responsible for
 validating the format of the SCTP INIT chunk.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
-<p id="section-5.3-4">If the series of bytes is not a valid SCTP INIT chunk this results in an error.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
+<p id="section-5.3-4">If the series of bytes is not a valid SCTP INIT chunk, the offer <span class="bcp14">MUST</span> be rejected.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="generating-the-sdp-answer">
@@ -1449,10 +1449,10 @@ it <span class="bcp14">MUST</span> let its SCTP implementation generate a serial
 <a href="#section-5.5" class="section-number selfRef">5.5. </a><a href="#name-offerer-processing-of-the-s" class="section-name selfRef">Offerer Processing of the SDP Answer</a>
         </h3>
 <p id="section-5.5-1">If the answer negotiated a data "m=" section, the offering endpoint parses the "a=sctp-init" line, if present, from the data "m=" section.<a href="#section-5.5-1" class="pilcrow">¶</a></p>
-<p id="section-5.5-2">If the data is not properly base64-encoded this results in an error.<a href="#section-5.5-2" class="pilcrow">¶</a></p>
+<p id="section-5.5-2">If the data is not properly base64-encoded, the answer <span class="bcp14">MUST</span> be rejected.<a href="#section-5.5-2" class="pilcrow">¶</a></p>
 <p id="section-5.5-3">The offering endpoint then informs its SCTP implementation of the series of bytes.
 The SCTP implementation is responsible for validating the format of the SCTP INIT chunk.
-If the series of bytes is not a valid SCTP INIT chunk this results in an error.<a href="#section-5.5-3" class="pilcrow">¶</a></p>
+If the series of bytes is not a valid SCTP INIT chunk, the answer <span class="bcp14">MUST</span> be rejected.<a href="#section-5.5-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="modifying-the-session">
@@ -1461,7 +1461,8 @@ If the series of bytes is not a valid SCTP INIT chunk this results in an error.<
 <a href="#section-5.6" class="section-number selfRef">5.6. </a><a href="#name-modifying-the-session" class="section-name selfRef">Modifying the Session</a>
         </h3>
 <p id="section-5.6-1">Subsequent offers and answers <span class="bcp14">MUST</span> include the "a=sctp-init" line in the negotiated SDP with the same value as in the
-initial negotiation.<a href="#section-5.6-1" class="pilcrow">¶</a></p>
+initial negotiation. An unchanged value refers to the existing SCTP association and <span class="bcp14">MUST NOT</span> be passed to the SCTP
+implementation again.<a href="#section-5.6-1" class="pilcrow">¶</a></p>
 <p id="section-5.6-2">Remote offers <span class="bcp14">MAY</span> negotiate a new "a=sctp-init" line in conjunction with either<a href="#section-5.6-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-5.6-3.1">
@@ -1471,7 +1472,7 @@ initial negotiation.<a href="#section-5.6-1" class="pilcrow">¶</a></p>
             <p id="section-5.6-3.2.1">or a new DTLS association as described in <span><a href="https://rfc-editor.org/rfc/rfc8842#section-5.5" class="relref">Section 5.5</a> of [<a href="#RFC8842" class="cite xref">RFC8842</a>]</span>.<a href="#section-5.6-3.2.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
-<p id="section-5.6-4">Attempting to add an sctp-init attribute to an existing SCTP association results in an error.<a href="#section-5.6-4" class="pilcrow">¶</a></p>
+<p id="section-5.6-4">An offer or answer that attempts to add an sctp-init attribute to an existing SCTP association <span class="bcp14">MUST</span> be rejected.<a href="#section-5.6-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1498,6 +1499,8 @@ The steps A-E described in <span><a href="https://rfc-editor.org/rfc/rfc9260#sec
 designed for (see also <span>[<a href="#SCTP-NOCOOKIE" class="cite xref">SCTP-NOCOOKIE</a>]</span>).<a href="#section-6-4.2.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
+<p id="section-6-5">An INIT chunk received after the association was initialized this way is handled as described in
+<span><a href="https://rfc-editor.org/rfc/rfc9260#section-5.2.2" class="relref">Section 5.2.2</a> of [<a href="#RFC9260" class="cite xref">RFC9260</a>]</span>.<a href="#section-6-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="example">

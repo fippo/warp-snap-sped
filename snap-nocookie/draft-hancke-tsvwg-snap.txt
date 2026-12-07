@@ -277,14 +277,15 @@ Table of Contents
    If the answering endpoint negotiates a data "m=" section, it will
    parse the "a=sctp-init" line from the data "m=" section, if present.
 
-   If the data is not properly base64-encoded this results in an error.
+   If the data is not properly base64-encoded, the offer MUST be
+   rejected.
 
    The answering endpoint then informs its SCTP implementation of the
    series of bytes.  The SCTP implementation is responsible for
    validating the format of the SCTP INIT chunk.
 
-   If the series of bytes is not a valid SCTP INIT chunk this results in
-   an error.
+   If the series of bytes is not a valid SCTP INIT chunk, the offer MUST
+   be rejected.
 
 5.4.  Generating the SDP Answer
 
@@ -305,17 +306,20 @@ Table of Contents
    parses the "a=sctp-init" line, if present, from the data "m="
    section.
 
-   If the data is not properly base64-encoded this results in an error.
+   If the data is not properly base64-encoded, the answer MUST be
+   rejected.
 
    The offering endpoint then informs its SCTP implementation of the
    series of bytes.  The SCTP implementation is responsible for
    validating the format of the SCTP INIT chunk.  If the series of bytes
-   is not a valid SCTP INIT chunk this results in an error.
+   is not a valid SCTP INIT chunk, the answer MUST be rejected.
 
 5.6.  Modifying the Session
 
    Subsequent offers and answers MUST include the "a=sctp-init" line in
    the negotiated SDP with the same value as in the initial negotiation.
+   An unchanged value refers to the existing SCTP association and MUST
+   NOT be passed to the SCTP implementation again.
 
    Remote offers MAY negotiate a new "a=sctp-init" line in conjunction
    with either
@@ -325,8 +329,8 @@ Table of Contents
    *  or a new DTLS association as described in Section 5.5 of
       [RFC8842].
 
-   Attempting to add an sctp-init attribute to an existing SCTP
-   association results in an error.
+   An offer or answer that attempts to add an sctp-init attribute to an
+   existing SCTP association MUST be rejected.
 
 6.  SCTP considerations
 
@@ -352,6 +356,9 @@ Table of Contents
    *  the cookie exchange is not necessary since DTLS already provides
       the protection against blind attacks it is designed for (see also
       [SCTP-NOCOOKIE]).
+
+   An INIT chunk received after the association was initialized this way
+   is handled as described in Section 5.2.2 of [RFC9260].
 
 7.  Example negotiation
 
