@@ -250,7 +250,8 @@ If the series of bytes is not a valid SCTP INIT chunk, the answer MUST be reject
 ## Modifying the Session
 
 Subsequent offers and answers MUST include the "a=sctp-init" line in the negotiated SDP with the same value as in the
-initial negotiation.
+initial negotiation. An unchanged value refers to the existing SCTP association and MUST NOT be passed to the SCTP
+implementation again.
 
 Remote offers MAY negotiate a new "a=sctp-init" line in conjunction with either
 
