@@ -277,6 +277,9 @@ The steps A-E described in {{Section 5.1 of RFC9260}} can be skipped:
 * the cookie exchange is not necessary since DTLS already provides the protection against blind attacks it is
   designed for (see also {{SCTP-NOCOOKIE}}).
 
+An INIT chunk received after the association was initialized this way is handled as described in
+{{Section 5.2.2 of RFC9260}}.
+
 # Example negotiation {#example}
 
 The offering client generates a SCTP INIT chunk with its supported parameters:
